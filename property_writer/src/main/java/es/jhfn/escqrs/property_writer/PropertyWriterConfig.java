@@ -6,6 +6,7 @@ import es.jhfn.escqrs.property_writer.repository.PropertyEventStoreRepository;
 import es.jhfn.escqrs.property_writer.usecase.PropertyWrite;
 import es.jhfn.escqrs.property_writer.usecase.PropertyWriteRepository;
 import org.jooq.DSLContext;
+import org.jooq.SQLDialect;
 import org.jooq.impl.DataSourceConnectionProvider;
 import org.jooq.impl.DefaultConfiguration;
 import org.jooq.impl.DefaultDSLContext;
@@ -46,13 +47,17 @@ public class PropertyWriterConfig {
     public DefaultConfiguration configuration() {
         DefaultConfiguration jooqConfiguration = new DefaultConfiguration();
         jooqConfiguration.set(connectionProvider());
+        jooqConfiguration.setSQLDialect(SQLDialect.POSTGRES);
 
         return jooqConfiguration;
     }
 
     @Bean
     public DefaultDSLContext dsl() {
-        return new DefaultDSLContext(configuration());
+        var dsl = new DefaultDSLContext(configuration());
+        dsl.setSchema("event").execute();
+
+        return dsl;
     }
 
     public Environment environment(String host, String user, String password, int port) {

@@ -19,6 +19,7 @@ repositories {
 }
 
 dependencies {
+
     implementation("org.springframework.boot:spring-boot-starter-web:4.0.2")
     implementation("org.springframework.boot:spring-boot-starter-actuator:4.0.2")
     implementation("org.springframework.boot:spring-boot-starter-jooq:4.0.2")
